@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>백엔드 개발자 포트폴리오</title>
+  <meta name="description" content="백엔드에 집중하는 풀스택 개발자 포트폴리오 · 공통 결제 API 서버 설계 및 구축" />
+  <!-- Pretendard: 국내 서비스·포트폴리오에서 가장 많이 쓰이는 한글 웹폰트 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#about" class="nav-logo">Portfolio<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. 자기소개 섹션 -->
+    <section id="about" class="hero">
+      <div class="container">
+        <span class="chip">
+          <span class="dot" aria-hidden="true"></span>
+          Backend-focused Full-stack Developer
+        </span>
+
+        <h1 class="hero-title">
+          서비스를 받쳐주는 서버를 만드는<br />
+          <em>백엔드 개발자</em>입니다.
+        </h1>
+
+        <p class="hero-desc">
+          풀스택 개발자로 일했지만, 백엔드에 좀 더 집중하는 개발자입니다.<br class="pc-only" />
+          설계부터 개발, 배포·운영까지 혼자 맡아 결제 서버를 실제 서비스에 적용했습니다.
+        </p>
+
+        <!-- 핵심 지표: 첫 화면에서 바로 보이도록 -->
+        <ul class="stats">
+          <li>
+            <strong>단독</strong>
+            <span>결제 API 서버<br />설계 · 개발</span>
+          </li>
+          <li>
+            <strong>2개+</strong>
+            <span>적용된<br />내부 서비스</span>
+          </li>
+          <li>
+            <strong>월 ~50건</strong>
+            <span>운영 중인<br />결제 처리</span>
+          </li>
+        </ul>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            프로젝트 보러가기
+            <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a href="#skills" class="btn btn-ghost">기술 스택</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 기술 스택 (자기소개의 일부) -->
+    <section id="skills" class="skills-section">
+      <div class="container">
+        <p class="eyebrow">Skills</p>
+        <h2 class="section-title">사용해 본 기술</h2>
+
+        <div class="bento">
+          <div class="bento-item bento-main">
+            <h3>Backend <span class="label">주력</span></h3>
+            <ul class="tags tags-strong">
+              <li>Express.js</li>
+              <li>Nest.js</li>
+              <li>Laravel</li>
+            </ul>
+          </div>
+          <div class="bento-item">
+            <h3>Database</h3>
+            <ul class="tags">
+              <li>MariaDB</li>
+              <li>MySQL</li>
+            </ul>
+          </div>
+          <div class="bento-item">
+            <h3>Deploy</h3>
+            <ul class="tags">
+              <li>AWS Elastic Beanstalk</li>
+              <li>Cafe24 Cloud</li>
+              <li>PM2</li>
+            </ul>
+          </div>
+          <div class="bento-item">
+            <h3>Frontend</h3>
+            <ul class="tags">
+              <li>Flutter</li>
+              <li>jQuery</li>
+              <li>EJS</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 프로젝트 섹션 -->
+    <section id="projects" class="projects">
+      <div class="container">
+        <p class="eyebrow">Projects</p>
+        <h2 class="section-title">프로젝트</h2>
+
+        <article class="project">
+          <!-- 요약 헤더 -->
+          <header class="project-header">
+            <div class="project-meta">
+              <span class="badge">결제 · 백엔드</span>
+              <span class="badge badge-outline">기여도 100% (단독)</span>
+            </div>
+            <h3 class="project-title">공통 결제 API 서버 설계 및 구축</h3>
+            <p class="project-summary">
+              여러 내부 서비스에서 공통으로 사용할 수 있는 결제 API 서버를 단독 설계 및 개발하였습니다.
+            </p>
+          </header>
+
+          <div class="project-body">
+            <!-- 성과 -->
+            <div class="block">
+              <h4 class="block-title">성과</h4>
+              <div class="result-grid">
+                <div class="result">
+                  <strong>2개 이상</strong>
+                  <span>내부 서비스에 적용</span>
+                </div>
+                <div class="result">
+                  <strong>월 평균 약 50건</strong>
+                  <span>결제 처리</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 구조 -->
+            <div class="block">
+              <h4 class="block-title">시스템 구성</h4>
+              <div class="flow" role="img" aria-label="내부 서비스들이 공통 결제 API 서버를 호출하고, 결제 API 서버는 MariaDB와 헥토파이낸셜 PG API와 통신합니다.">
+                <div class="flow-node">
+                  <small>Client</small>
+                  내부 서비스 A · B
+                </div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-node flow-core">
+                  <small>Express.js · PM2</small>
+                  공통 결제 API 서버
+                </div>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+                <div class="flow-stack">
+                  <div class="flow-node">
+                    <small>PG</small>
+                    헥토파이낸셜 PG API
+                  </div>
+                  <div class="flow-node">
+                    <small>DB</small>
+                    MariaDB
+                  </div>
+                </div>
+              </div>
+              <p class="flow-caption">Cafe24 Cloud 인스턴스 · Apache2 · PM2 환경에 배포</p>
+            </div>
+
+            <!-- 기술 스택 -->
+            <div class="block">
+              <h4 class="block-title">기술 스택</h4>
+              <ul class="tags">
+                <li>Express.js</li>
+                <li>MariaDB</li>
+                <li>Cafe24 Cloud</li>
+                <li>Apache2</li>
+                <li>PM2</li>
+                <li>헥토파이낸셜 PG API</li>
+              </ul>
+            </div>
+
+            <!-- 트러블 슈팅 -->
+            <div class="block">
+              <h4 class="block-title">트러블 슈팅</h4>
+              <ol class="trouble">
+                <li class="step step-problem">
+                  <span class="step-label">문제</span>
+                  <p>운영 초기, PG 결제 승인 직후 결제가 <b>자동으로 취소</b>되는 현상 확인</p>
+                </li>
+                <li class="step step-cause">
+                  <span class="step-label">원인</span>
+                  <p><b>초기 설정 데이터 누락</b>이 원인으로 확인</p>
+                </li>
+                <li class="step step-solve">
+                  <span class="step-label">해결</span>
+                  <p>누락된 설정 데이터를 추가하여 운영 환경에서 <b>정상 결제 확인</b></p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Portfolio</p>
+      <a href="#about" class="to-top">↑ 맨 위로</a>
+    </div>
+  </footer>
+</body>
+</html>
