@@ -22,6 +22,35 @@
   --radius: 20px;
   --header-h: 64px;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.06);
+  --header-bg: rgba(255, 255, 255, 0.8);
+  --hero-glow: rgba(49, 130, 246, 0.10);
+  --project-head-bg: linear-gradient(135deg, #f2f8ff 0%, #ffffff 70%);
+  color-scheme: light;
+}
+
+/* ===== 다크 모드 ===== */
+:root[data-theme="dark"] {
+  --bg: #17171c;
+  --bg-soft: #202027;
+  --card: #26262e;
+  --line: #33333d;
+  --text: #f2f4f6;
+  --text-2: #b0b8c1;
+  --text-3: #7e8794;
+  --primary: #4c95ff;
+  --primary-dark: #7cb1ff;
+  --primary-soft: rgba(76, 149, 255, 0.14);
+  --red: #f04452;
+  --red-soft: rgba(240, 68, 82, 0.12);
+  --amber: #e08a00;
+  --amber-soft: rgba(224, 138, 0, 0.12);
+  --green: #03b26c;
+  --green-soft: rgba(3, 178, 108, 0.12);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --header-bg: rgba(23, 23, 28, 0.8);
+  --hero-glow: rgba(76, 149, 255, 0.16);
+  --project-head-bg: linear-gradient(135deg, #1f2a3d 0%, #26262e 70%);
+  color-scheme: dark;
 }
 
 * {
@@ -36,6 +65,7 @@ html {
 }
 
 body {
+  transition: background-color 0.3s, color 0.3s;
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
   background: var(--bg);
@@ -73,7 +103,7 @@ strong {
   position: fixed;
   inset: 0 0 auto 0;
   height: var(--header-h);
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--header-bg);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid var(--line);
@@ -115,6 +145,35 @@ strong {
   background: var(--bg-soft);
   color: var(--text);
 }
+
+/* 테마 전환 버튼 */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.theme-toggle:hover {
+  background: var(--bg-soft);
+}
+
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: inline; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
 /* ===== 공통 ===== */
 section {
@@ -206,7 +265,7 @@ section {
   align-items: center;
   padding-top: calc(var(--header-h) + 80px);
   background:
-    radial-gradient(circle at 85% 15%, rgba(49, 130, 246, 0.10), transparent 45%),
+    radial-gradient(circle at 85% 15%, var(--hero-glow), transparent 45%),
     var(--bg);
 }
 
@@ -346,7 +405,7 @@ section {
 
 .project-header {
   padding: 44px 44px 36px;
-  background: linear-gradient(135deg, #f2f8ff 0%, #ffffff 70%);
+  background: var(--project-head-bg);
   border-bottom: 1px solid var(--line);
 }
 
